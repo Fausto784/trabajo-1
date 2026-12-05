@@ -2,16 +2,18 @@
 def ingresar_calificaciones():
     """
     Solicita al usuario nombres de materias y sus calificaciones (0 a 10).
+    Permite finalizar antes de ingresar una materia dejando vacío o escribiendo 'fin'.
     Retorna dos listas paralelas: materias y calificaciones.
     """
     materias = []
     calificaciones = []
 
     while True:
-        materia = input("Ingrese el nombre de la materia: ").strip()
-        while not materia:
-            print("Error: El nombre de la materia no puede estar vacío.")
-            materia = input("Ingrese el nombre de la materia: ").strip()
+        materia = input(
+            "Ingrese el nombre de la materia (o presione Enter / 'fin' para terminar): "
+        ).strip()
+        if not materia or materia.lower() in ("fin", "salir"):
+            break
 
         while True:
             entrada = input(f"Ingrese la calificación de {materia} (0 a 10): ").strip()
